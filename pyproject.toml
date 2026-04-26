@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xmmersia-role-core"
+version = "0.1.0"
+description = "RoleCore: the Role abstraction for Xmmersia agents. Defines what an agent does and for whom. Ships PersonalAssistantRole as its first concrete role."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Marc Santugini"},
+    {name = "Claude (Anthropic)"},
+]
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ayahualulco/Xmmersia-PersonalAssistantRole"
+Repository = "https://github.com/Ayahualulco/Xmmersia-PersonalAssistantRole"
+
+[tool.setuptools.packages.find]
+include = ["xmmersia_role_core*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
