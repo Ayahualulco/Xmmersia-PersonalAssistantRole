@@ -1,0 +1,27 @@
+# Default tag vocabulary for PersonalAssistantRole.
+#
+# Format: synonym (post-mechanical-normalization) → canonical form.
+# Keys are matched against tags AFTER mechanical normalization
+# (lowercase, stripped, internal whitespace replaced with dashes).
+# Values are the canonical form returned to the caller.
+#
+# Both keys and values are lowercase strings using dashes as separators.
+# Per-instance vocabularies override defaults on key collision.
+
+# UVA / institutional context (used by both Diana and any UVA-bound PA)
+sab: student-advisory-board
+"student-advisory-board": student-advisory-board
+ta: teaching-assistant
+tas: teaching-assistant
+"teaching-assistants": teaching-assistant
+"teaching-assistant": teaching-assistant
+eco: economics-department
+"econ-dept": economics-department
+"economics-dept": economics-department
+uva: university-of-virginia
+
+# Common pluralization
+people: people
+person: people
+processes: processes
+process: processes

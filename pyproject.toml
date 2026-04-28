@@ -15,6 +15,7 @@ authors = [
 ]
 dependencies = [
     "pydantic>=2.0",
+    "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +30,9 @@ Repository = "https://github.com/Ayahualulco/Xmmersia-PersonalAssistantRole"
 
 [tool.setuptools.packages.find]
 include = ["xmmersia_role_core*"]
+
+[tool.setuptools.package-data]
+"xmmersia_role_core.personal_assistant.data" = ["*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
