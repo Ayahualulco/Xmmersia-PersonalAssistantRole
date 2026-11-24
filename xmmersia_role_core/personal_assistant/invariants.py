@@ -199,14 +199,24 @@ def find_duplicate(
     Returns the existing duplicate if found, ``None`` otherwise. If multiple
     existing entries match, returns the most recently updated one (so
     promote_confidence advances the freshest entry).
+
+    Superseded entries are never returned: a fact that was replaced is not
+    live, so a re-assertion of it must not be folded into the dead row.
+
+    An untagged entry is never matchable: with no tags, the signature
+    collapses to (category, source-type), which unrelated facts share.
     """
     if not isinstance(existing_entries, list):
         raise InvariantViolation(
             f"existing_entries must be a list; got {type(existing_entries).__name__}"
         )
+    if not new_entry.tags:
+        return None
     new_tags = tuple(sorted(new_entry.tags))
     matches: list[KnowledgeEntry] = []
     for existing in existing_entries:
+        if existing.confidence == "superseded":
+            continue
         if existing.category != new_entry.category:
             continue
         if existing.source.type != new_entry.source.type:

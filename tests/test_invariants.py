@@ -4,7 +4,7 @@ Each invariant has a happy-path test and a Diana-failure-mode test naming
 the specific operational lesson that motivated it.
 """
 
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 
 import pytest
 
@@ -220,6 +220,29 @@ def test_find_duplicate_returns_most_recent_when_multiple_match():
     match = find_duplicate(new, [older, newer])
     assert match is not None
     assert match.entry_id == "dk-0002"
+
+
+def test_find_duplicate_never_returns_superseded_entry():
+    superseded = _entry(entry_id="dk-0001", confidence="superseded")
+    new = _entry(entry_id="dk-0099")
+    assert find_duplicate(new, [superseded]) is None
+
+
+def test_find_duplicate_prefers_live_over_fresher_superseded():
+    live = _entry(entry_id="dk-0001", confidence="confirmed", last_updated_at=_utc(hour=10))
+    superseded = _entry(entry_id="dk-0002", confidence="superseded", last_updated_at=_utc(hour=14))
+    new = _entry(entry_id="dk-0099")
+    match = find_duplicate(new, [live, superseded])
+    assert match is not None
+    assert match.entry_id == "dk-0001"
+
+
+def test_find_duplicate_untagged_entries_never_match():
+    existing = _entry(entry_id="dk-0001", tags=[], title="Parking", content="Lot C closes at 6.")
+    new = _entry(entry_id="dk-0099", tags=[], title="Printer", content="Room 204 printer is down.")
+    assert existing.category == new.category
+    assert existing.source.type == new.source.type
+    assert find_duplicate(new, [existing]) is None
 
 
 def test_find_duplicate_rejects_non_list():
