@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xmmersia-role-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "RoleCore: the Role abstraction for Xmmersia agents. Defines what an agent does and for whom. Ships PersonalAssistantRole as its first concrete role."
 readme = "README.md"
 license = {text = "MIT"}

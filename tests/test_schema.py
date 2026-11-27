@@ -99,6 +99,22 @@ def test_entry_rejects_three_digit_counter():
         KnowledgeEntry(**kwargs)
 
 
+def test_entry_accepts_counter_9999():
+    kwargs = _valid_entry_kwargs()
+    kwargs["entry_id"] = "pk-9999"
+    assert KnowledgeEntry(**kwargs).entry_id == "pk-9999"
+
+
+def test_entry_accepts_counter_10000():
+    # entry_count is unbounded, so the 10,000th entry must still be a valid id.
+    kwargs = _valid_entry_kwargs()
+    kwargs["entry_id"] = "pk-10000"
+    kwargs["supersedes"] = "pk-9999"
+    e = KnowledgeEntry(**kwargs)
+    assert e.entry_id == "pk-10000"
+    assert e.supersedes == "pk-9999"
+
+
 def test_entry_rejects_four_letter_prefix():
     kwargs = _valid_entry_kwargs()
     kwargs["entry_id"] = "pkne-0001"

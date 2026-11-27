@@ -76,7 +76,10 @@ test."""
 
 
 # ENTRY_ID_PATTERN — used by the field_validator on KnowledgeEntry.entry_id.
-ENTRY_ID_PATTERN: re.Pattern[str] = re.compile(r"^[a-z]{1,3}-\d{4}$")
+# At least four digits, no upper bound: StoreMetadata.entry_count is unbounded,
+# so a fixed width would refuse the 10,000th entry. Zero-padded four-digit ids
+# (pk-0001) stay valid.
+ENTRY_ID_PATTERN: re.Pattern[str] = re.compile(r"^[a-z]{1,3}-\d{4,}$")
 
 
 class Source(BaseModel):
@@ -118,7 +121,7 @@ class KnowledgeEntry(BaseModel):
     Attributes
     ----------
     entry_id:
-        Stable identifier of form ``<1-3 lowercase letters>-<4-digit counter>``.
+        Stable identifier of form ``<1-3 lowercase letters>-<counter of 4+ digits>``.
         Validated by the regex ``ENTRY_ID_PATTERN``. The prefix is configured
         per role instance; the counter is per-store and monotonic.
     created_at, last_updated_at:
@@ -160,7 +163,7 @@ class KnowledgeEntry(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    entry_id: str = Field(description="Stable id of form '<1-3 lowercase letters>-<4-digit counter>'.")
+    entry_id: str = Field(description="Stable id of form '<1-3 lowercase letters>-<counter of 4+ digits>'.")
     created_at: datetime = Field(description="UTC timestamp of first write.")
     last_updated_at: datetime = Field(description="UTC timestamp of most recent update.")
     conversation_id: str = Field(min_length=1, description="The conversation this entry was extracted from. Always non-null.")
@@ -180,7 +183,7 @@ class KnowledgeEntry(BaseModel):
     def _validate_entry_id(cls, v: str) -> str:
         if not ENTRY_ID_PATTERN.match(v):
             raise ValueError(
-                f"entry_id must match pattern '<1-3 lowercase letters>-<4-digit counter>'; got {v!r}"
+                f"entry_id must match pattern '<1-3 lowercase letters>-<counter of 4+ digits>'; got {v!r}"
             )
         return v
 

@@ -2,7 +2,7 @@
 
 def test_package_imports():
     import xmmersia_role_core
-    assert xmmersia_role_core.__version__ == "0.1.0"
+    assert xmmersia_role_core.__version__ == "0.1.1"
 
 
 def test_personal_assistant_subpackage_imports():

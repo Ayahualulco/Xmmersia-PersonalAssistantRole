@@ -83,7 +83,7 @@ class BaseRole(ABC):
         """The Pydantic model class describing the role's knowledge entries.
 
         Concrete roles return the actual model class (e.g.
-        `PAKnowledgeEntry`). The base class uses `Any` because the schema
+        `KnowledgeEntry`). The base class uses `Any` because the schema
         type is per-role.
         """
 
